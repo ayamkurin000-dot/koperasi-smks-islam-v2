@@ -24,3 +24,14 @@ PIN adalah kunci enkripsi data tiap anggota, jadi mengganti PIN berarti mengenkr
 3. Setelah itu, perbarui secret `PIN_CSV` ke PIN baru supaya workflow "Tambah akun admin" tetap bisa dipakai.
 4. Upload `index.html` versi terbaru (kolom PIN dibatasi 4 karakter) SETELAH data.js selesai diganti.
 
+## Laporan: Neraca Lajur dan Rugi-Laba (tab "Laporan", khusus admin)
+
+Tampilan laporan di web dibuat dari file Excel (sheet `N Lajur` dan `Rugi-Laba`). Angka tidak dihitung ulang di web; yang tampil adalah angka yang tersimpan di Excel.
+
+1. Buka file Excel, tunggu selesai menghitung, lalu **simpan** (Ctrl+S).
+2. Di komputer: `pip install openpyxl cryptography pillow`, lalu `python3 buat_laporan.py 2026.xlsm` (di folder yang berisi `data.js`). Masukkan kata sandi admin.
+3. Upload `laporan.js` yang dihasilkan ke GitHub (bersama `index.html` bila ada perubahan). **Jangan upload file Excelnya.**
+4. Buka aplikasi sebagai admin, tab **Laporan**, pilih laporan, lalu **Cetak / PDF**. Pilih "Simpan sebagai PDF" di jendela cetak.
+
+`laporan.js` terenkripsi dengan kata sandi admin yang sama dengan `data.js`. Jika kata sandi admin diganti lewat "Tambah akun admin", buat ulang `laporan.js`.
+

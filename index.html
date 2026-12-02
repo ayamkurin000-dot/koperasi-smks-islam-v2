@@ -119,12 +119,18 @@ body.in #thb{top:6px;transform:none}
 #tb{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,71px));z-index:14;background:var(--bg);box-shadow:0 5px 8px -5px rgba(0,0,0,.3)}
 #tb.hide{display:none}#tb:not(.hide)~.w{padding-top:2px}
 #tb .ab{display:flex;align-items:stretch;gap:3px;overflow-x:auto;padding:6px 4px 10px;justify-content:safe center;scrollbar-width:none}#tb .ab::-webkit-scrollbar{display:none}
-.fb{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:3px;padding:6px 6px;border:0;border-radius:99px;font-size:9.5px;font-weight:600;line-height:1.15;white-space:nowrap;color:var(--acf,#fff);text-shadow:0 1px 1px rgba(0,0,0,.28);
+.fb{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:3px;padding:6px 5px;border:0;border-radius:99px;font-size:9px;font-weight:600;line-height:1.15;white-space:nowrap;color:var(--acf,#fff);text-shadow:0 1px 1px rgba(0,0,0,.28);
 background:var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 74%,#fff) 0%,var(--ac) 50%,color-mix(in srgb,var(--ac) 76%,#000) 100%);
 box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 50%,#000),0 5px 7px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .08s,box-shadow .08s}
 .fb:active,.fb.on{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--ac) 50%,#000),inset 0 2px 5px rgba(0,0,0,.3),0 0 0 2px #f3c43c}
 .fb.on{filter:brightness(1.3) saturate(1.2);text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 1px 0 color-mix(in srgb,var(--ac) 50%,#000),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12),0 0 0 2px #f3c43c,0 0 12px 3px color-mix(in srgb,var(--ac) 55%,#fff)}
-@media(max-width:340px){.fb{font-size:8.5px;padding:6px 4px}#tb .ab{gap:2px;padding-left:2px;padding-right:2px}}
+@media(max-width:340px){.fb{font-size:8px;padding:6px 3px}#tb .ab{gap:2px;padding-left:2px;padding-right:2px}}
+.rp-sc{background:#fff;overflow-x:auto;border-top:1px solid var(--line)}
+.rp-box{background:#fff;color:#000}.rp-box img{max-width:none;display:block}.rp-box svg{display:block}
+.rp-t{border-collapse:collapse;table-layout:fixed;margin:0;min-width:0!important}
+.rp-t td{padding:0;border:0;background:none;color:inherit}
+#prt{display:none}
+@media print{body.prp>*:not(#prt){display:none!important}body.prp #prt{display:block!important;background:#fff;color:#000}html,body.prp{background:#fff!important;margin:0!important;padding:0!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><header id="hd"><img src="logo-koperasi.png" alt="Logo SMK Islam Blitar"><div><b>KOPERASI GURU &amp; KARYAWAN</b><span>STM ISLAM BLITAR</span></div><button id="thb" aria-label="Pengaturan tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button><div id="hu" class="hide"><span id="hun"></span><button id="huo" aria-label="Menu akun" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div><button id="hul" class="hide"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Keluar</button></header>
 <div id="tb" class="hide"></div>
 <div class="w">
@@ -152,7 +158,7 @@ let lockT=0,fail=0;
 let ALL=null,view='rekap',srt='nom',nOpen=0;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WAJIB_STD=25000;
-let ADMK=null;
+let ADMK=null,LAPD=null,LAPS='',lapSel=0,lapFit=true;
 const AD='admin';
 const nlbl=k=>ROSTER&&ROSTER[k]?k+' – '+ROSTER[k]:k;
 let hi=-1;
@@ -190,8 +196,31 @@ const win=(t,sub,body,o={})=>`<section class="win"><div class="wh"><h2>${t}</h2>
 const stat=(a,n)=>`<span>${a} <b class="${n>0?'wr':''}">${n} anggota</b></span>`;
 function paint(h,r){const p=$('#ap'),m={};p.querySelectorAll('[data-wk]').forEach(x=>m[x.dataset.wk]=[x.scrollTop,x.scrollLeft]);p.innerHTML=h;
 p.querySelectorAll('[data-wk]').forEach(x=>{const v=m[x.dataset.wk];if(v&&!(r&&r.includes(x.dataset.wk))){x.scrollTop=v[0];x.scrollLeft=v[1]}})}
-function admBar(){const B=[['rekap','Home','Home'],['m','Anggota','Tampilan Per Anggota'],['cat','Sukarela','Simpanan Sukarela'],['gap','Angsuran<br>&amp; Jasa','Angsuran dan Jasa Bolong'],['wj','Wajib','Simpanan Wajib'],['keu','Rekap<br>Keuangan','Rekap Keuangan']];
+function admBar(){const B=[['rekap','Home','Home'],['m','Anggota','Tampilan Per Anggota'],['cat','Sukarela','Simpanan Sukarela'],['gap','Angsuran<br>&amp; Jasa','Angsuran dan Jasa Bolong'],['wj','Wajib','Simpanan Wajib'],['keu','Rekap<br>Keuangan','Rekap Keuangan'],['lap','Laporan','Laporan Keuangan (Neraca Lajur, Rugi-Laba)']];
 return`<div class="ab">${B.map(b=>`<button class="fb ${view===b[0]?'on':''}" data-a="${b[0]}" aria-pressed="${view===b[0]}" title="${b[2]}">${b[1]}</button>`).join('')}</div>`}
+function loadLap(){if(LAPD||LAPS==='load')return;LAPS='load';const sc=document.createElement('script');sc.src='laporan.js?'+Date.now();
+sc.onload=async()=>{try{LAPD=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(LAP.i)},ADMK,b64(LAP.c))));LAPS=''}catch(e){LAPS='err'}sc.remove();if(ADMK&&view==='lap')draw()};
+sc.onerror=()=>{LAPS='none';sc.remove();if(ADMK&&view==='lap')draw()};document.head.appendChild(sc)}
+function lapRender(s){const st=s.styles;
+let h=`<div class="rp-box" style="position:relative;width:${s.w}px;height:${s.h}px"><table class="rp-t" style="width:${s.w}px"><colgroup>${s.cols.map(w=>`<col style="width:${w}px">`).join('')}</colgroup>`;
+for(const r of s.rows)h+=`<tr style="height:${r.h}px">`+r.c.map(c=>`<td${c[0]>1?` colspan="${c[0]}"`:''}${c[1]>1?` rowspan="${c[1]}"`:''} style="${st[c[3]]}">${esc(c[2])}</td>`).join('')+'</tr>';
+h+='</table>';
+for(const p of s.pics||[])h+=`<img alt="" src="${p.src}" style="position:absolute;left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px">`;
+for(const g of s.svgs||[])h+=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${g.vb.join(' ')}" preserveAspectRatio="none" style="position:absolute;left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px;overflow:visible">${g.p.map(p=>`<path d="${p.d}" fill="${p.f}" stroke="${p.c}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+return h+'</div>'}
+function lapHTML(){const hd=t=>`<section class="win"><div class="wh"><h2>Laporan Keuangan</h2><div class="sub">${t}</div></div></section>`;
+if(!LAPD){if(!LAPS||LAPS==='load'){loadLap();return hd('Memuat laporan…')}
+return hd(LAPS==='none'?'Data laporan belum ada. Buat dengan buat_laporan.py, lalu upload laporan.js ke GitHub.':'Data laporan tidak bisa dibuka. Buat ulang laporan.js dengan kata sandi admin yang sama.')}
+const S=LAPD.sheets,s=S[lapSel]||S[0];
+const chips=`<div class="chips">${S.map((x,i)=>`<button class="chip ${s===x?'on':''}" data-lp="${i}">${esc(x.judul)}</button>`).join('')}</div><div class="chips"><button class="chip on" data-lp="print">Cetak / PDF</button><button class="chip" data-lp="fit">${lapFit?'Ukuran asli':'Pas layar'}</button></div>`;
+return`<section class="win"><div class="wh"><h2>Laporan Keuangan</h2><div class="sub">Dari ${esc(LAPD.sumber)} · dibuat ${esc(LAPD.dibuat)}</div>${chips}</div><div class="rp-sc"><div id="rpz" data-w="${s.w}" style="width:${s.w}px">${lapRender(s)}</div></div></section>`}
+function lapZoom(){const z=$('#rpz');if(!z)return;z.style.zoom=lapFit?Math.min(1,(z.parentElement.clientWidth-1)/(+z.dataset.w)):1}
+function lapPrint(){const s=(LAPD&&(LAPD.sheets[lapSel]||LAPD.sheets[0]));if(!s)return;const o=$('#prt');if(o)o.remove();
+const land=s.orient!=='portrait',px=mm=>mm*96/25.4,z=Math.min(1,px((land?297:210)-16)/s.w,px((land?210:297)-16)/s.h);
+const d=document.createElement('div');d.id='prt';d.innerHTML=`<style>@page{size:A4 ${land?'landscape':'portrait'};margin:8mm}</style><div style="zoom:${z};width:${s.w}px;margin:0 auto">${lapRender(s)}</div>`;
+document.body.appendChild(d);document.body.classList.add('prp');const t=document.title;document.title=s.judul+' Koperasi';
+const fin=()=>{document.body.classList.remove('prp');d.remove();document.title=t;window.removeEventListener('afterprint',fin)};
+window.addEventListener('afterprint',fin);setTimeout(()=>window.print(),60)}
 function tog(v){const was=view;window.scrollTo(0,0);
 if(v==='rekap'||v===view){if(was==='rekap')return;view='rekap';D=null;anim='up';draw();return}
 anim=was==='rekap'?'down':'swap';
@@ -310,18 +339,20 @@ const opts=ks.map(k=>`<option value="${k}" ${k==lastNo?'selected':''}>${k}${ROST
 return win('Tampilan Per Anggota','Pilih satu anggota',`<div class="mh"><div class="sub">No. Anggota ${esc(D.n!=null?D.n:lastNo)}</div><div class="hi">${esc(D.nm)}</div><div class="sub">Posisi per akhir ${sel_} 2026</div></div>${mchips()}${mkpi(r)}`,{k:'m0',head:`<select id="as" aria-label="Pilih anggota">${opts}</select>`})
 +mcards(true).map(c=>win(c[0],'',c[1],c[2])).join('')}
 function drawAdm(){const a=anim,r=rst;anim='';rst=null;let pn='';
-if(view==='m'&&D)pn=memHTML();else if(view==='cat')pn=catHTML();else if(view==='gap')pn=gapHTML();else if(view==='wj')pn=wjHTML();else if(view==='keu')pn=keuHTML();
+if(view==='m'&&D)pn=memHTML();else if(view==='cat')pn=catHTML();else if(view==='gap')pn=gapHTML();else if(view==='wj')pn=wjHTML();else if(view==='keu')pn=keuHTML();else if(view==='lap')pn=lapHTML();
 const tb=$('#tb'),o=tb.querySelector('.ab'),x=o?o.scrollLeft:0;tb.classList.remove('hide');tb.innerHTML=admBar();tb.querySelector('.ab').scrollLeft=x;
-paint(pn?`<div class="pn${a==='down'||a==='swap'?' pop':''}">${pn}</div>`:`<div class="df${a==='down'?' mvd':a==='up'?' mvu':''}">${defHTML()}</div>`,r)}
+paint(pn?`<div class="pn${a==='down'||a==='swap'?' pop':''}">${pn}</div>`:`<div class="df${a==='down'?' mvd':a==='up'?' mvu':''}">${defHTML()}</div>`,r);if(view==='lap')lapZoom()}
 $('#ap').addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-cf],[data-gf],[data-km],[data-st],[data-i],#cp');if(!t)return;
 if(t.id==='cp'){copyKeu(t);return}
 const d=t.dataset;if(d.a!==undefined){tog(d.a);return}
 if(d.cf){catF=d.cf;rst=['c1']}else if(d.gf){gapF=d.gf;rst=['g1']}else if(d.km){keuM=+d.km}else if(d.st){srt=d.st;rst=['pj']}else if(d.i!==undefined){sel=+d.i}
 draw()});
 $('#tb').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)tog(t.dataset.a)});
+$('#ap').addEventListener('click',e=>{const t=e.target.closest('[data-lp]');if(!t)return;const v=t.dataset.lp;if(v==='print')lapPrint();else if(v==='fit'){lapFit=!lapFit;draw()}else{lapSel=+v;draw()}});
+window.addEventListener('resize',()=>{if(ADMK&&view==='lap')lapZoom()});
 $('#ap').addEventListener('change',e=>{if(e.target.id==='as')openM(e.target.value)});
 function showU(n){$('#hun').textContent=n;$('#hu').classList.remove('hide');document.body.classList.add('in')}
-function out(){$('#hu').classList.add('hide');$('#hul').classList.add('hide');$('#tb').classList.add('hide');$('#tb').innerHTML='';document.body.classList.remove('in');R=D=ADMK=ALL=null;view='rekap';anim='';rst=null;$('#ap').classList.add('hide');$('#ap').innerHTML='';$('#lg').classList.remove('hide');$('#pin').value='';if(/^admin$/i.test($('#no').value.trim()))$('#no').value='';lbl()}
+function out(){$('#hu').classList.add('hide');$('#hul').classList.add('hide');$('#tb').classList.add('hide');$('#tb').innerHTML='';document.body.classList.remove('in');R=D=ADMK=ALL=null;LAPD=null;LAPS='';view='rekap';anim='';rst=null;$('#ap').classList.add('hide');$('#ap').innerHTML='';$('#lg').classList.remove('hide');$('#pin').value='';if(/^admin$/i.test($('#no').value.trim()))$('#no').value='';lbl()}
 (()=>{const hu=$('#huo'),hl=$('#hul'),sh=v=>{hl.classList.toggle('hide',!v);hu.setAttribute('aria-expanded',v)};let tm;
 hu.onclick=e=>{e.stopPropagation();const v=hl.classList.contains('hide');sh(v);clearTimeout(tm);if(v)tm=setTimeout(()=>sh(false),5000)};
 hl.onclick=()=>{sh(false);out()};
